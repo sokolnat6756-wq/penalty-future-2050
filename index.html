@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Пенальти будущего 2050: AI Keeper Edition</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stadium" id="stadium">
+    <div class="digital-grid"></div>
+    <div class="scanlines"></div>
+    <div class="stars"></div>
+    <div class="stadium-lights stadium-lights--left"></div>
+    <div class="stadium-lights stadium-lights--right"></div>
+    <div class="field-lines"></div>
+
+    <div class="fx-layer" aria-hidden="true">
+      <div class="fx-goal-flash" id="fx-goal-flash"></div>
+      <div class="fx-save-burst" id="fx-save-burst"></div>
+    </div>
+
+    <header class="hud">
+      <h1 class="title">Пенальти 2050</h1>
+      <p class="subtitle">AI Keeper Edition</p>
+
+      <div class="scoreboard">
+        <div class="scoreboard-header">
+          <span class="scoreboard-dot"></span>
+          RoboCup 2050 — ТАБЛО
+          <span class="scoreboard-dot"></span>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-label">Удары</span>
+            <span class="stat-value" id="shots-left">15</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Голы</span>
+            <span class="stat-value" id="goals-count">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Кредиты</span>
+            <span class="stat-value stat-credits" id="credits-count">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ai-panel">
+        <div class="ai-row">
+          <div class="ai-stat">
+            <span class="ai-label">AI Level</span>
+            <span class="ai-value" id="ai-level">1 — Новичок</span>
+          </div>
+          <div class="ai-stat">
+            <span class="ai-label">Любимая зона</span>
+            <span class="ai-value" id="favorite-zone">—</span>
+          </div>
+          <div class="ai-stat">
+            <span class="ai-label">Точность AI</span>
+            <span class="ai-value" id="ai-accuracy">—</span>
+          </div>
+        </div>
+        <div class="zone-heatmap" id="zone-heatmap" aria-label="Статистика ударов по зонам"></div>
+      </div>
+    </header>
+
+    <div class="event-banner hidden" id="event-banner" role="status" aria-live="polite">
+      <span class="event-banner-label">⚡ Событие!</span>
+      <h3 class="event-banner-title" id="event-title"></h3>
+      <p class="event-banner-desc" id="event-desc"></p>
+    </div>
+
+    <main class="game-area">
+      <div class="goal-frame">
+        <div class="goal-post goal-post--left"></div>
+        <div class="goal-post goal-post--right"></div>
+        <div class="goal-crossbar"></div>
+        <div class="goal-glow"></div>
+        <div class="goal-glow goal-glow--inner"></div>
+        <div class="goal-grid" id="goal-grid"></div>
+        <div class="keeper" id="keeper" aria-hidden="true">
+          <div class="keeper-antenna"></div>
+          <div class="keeper-head">
+            <div class="keeper-visor"></div>
+          </div>
+          <div class="keeper-body">
+            <div class="keeper-core"></div>
+          </div>
+          <div class="keeper-arms"></div>
+          <div class="keeper-legs"></div>
+        </div>
+      </div>
+
+      <div class="ball-wrap" id="ball-wrap">
+        <div class="ball-trail" id="ball-trail" aria-hidden="true"></div>
+        <div class="ball" id="ball" aria-hidden="true"></div>
+      </div>
+
+      <p class="message" id="message">Выберите зону удара</p>
+      <p class="active-upgrade hidden" id="active-upgrade"></p>
+    </main>
+
+    <section class="shop-panel" aria-label="Магазин улучшений">
+      <h2 class="shop-title">Магазин улучшений</h2>
+      <div class="shop-grid" id="shop-grid"></div>
+    </section>
+
+    <div class="result-screen hidden" id="result-screen">
+      <div class="result-card">
+        <h2>Матч окончен</h2>
+
+        <div class="result-badge badge--amateur" id="result-badge">
+          <span class="result-badge-icon" id="result-badge-icon">🎯</span>
+          <p class="result-player-title" id="result-player-title">Любитель</p>
+        </div>
+
+        <p class="new-record hidden" id="new-record-msg">🏆 Новый рекорд!</p>
+
+        <div class="result-section">
+          <h3 class="result-section-title">Этот матч</h3>
+          <p class="result-row">Голов: <strong id="final-goals">0</strong> из 15</p>
+          <p class="result-row">Реализация: <strong id="result-percent">0%</strong></p>
+          <p class="result-row">AI Level: <strong id="final-ai-level">1 — Новичок</strong></p>
+          <p class="result-row">Кредитов: <strong id="final-credits">0</strong> 💎</p>
+        </div>
+
+        <div class="result-section result-records">
+          <h3 class="result-section-title">Рекорды</h3>
+          <p class="result-row" id="record-best-row">
+            Лучший результат: <strong id="record-best-goals">0</strong> голов
+          </p>
+          <p class="result-row">Макс. AI Level: <strong id="record-max-ai">0</strong></p>
+          <p class="result-row">Всего матчей: <strong id="record-total-matches">0</strong></p>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn-restart" id="btn-restart">Играть снова</button>
+          <button class="btn-reset-records" id="btn-reset-records">Сбросить рекорды</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
